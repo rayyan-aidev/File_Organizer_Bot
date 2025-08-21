@@ -86,7 +86,7 @@ def file_organizer():
 
     print("-----------------Folder Organizer -----------------")
     while True:
-        command = input("1-Run organizer\n2-Exit").strip()
+        command = input("1-Run organizer\n2-Exit\n").strip()
         if command == "1":
             folder = input(
                 "Enter folder name to organize(It should be exact same as written in memory): ").strip()

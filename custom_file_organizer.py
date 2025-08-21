@@ -52,7 +52,7 @@ def file_organizer():
 
     print("-----------------Folder Organizer -----------------")
     while True:
-        command = input("1-Run organizer\n2-Exit").strip()
+        command = input("1-Run organizer\n2-Exit\n").strip()
         if command == "1":
             folder = input(
                 "Enter folder name to organize(It should be exact same as written in memory): ").strip()
@@ -65,7 +65,7 @@ def file_organizer():
                 extentions_dict = {}
                 for folder_name in folder_name_list:
                     extentions = input(
-                        f"Enter extentions to include in {folder_name}(comma-seperated): ")
+                        f"Enter extentions to include in {folder_name}(comma-seperated): ").strip().replace(" ", "")
                     extentions_dict[folder_name] = extentions.split(",")
                 organize_files(target_folder, folder_name_list,
                                extentions_dict)
