@@ -2,6 +2,7 @@ import time
 import Default_folder_organizer
 import custom_file_organizer
 import file_opener
+import file_remover
 if __name__ == "__main__":
     while True:
         command = input(
@@ -13,7 +14,7 @@ if __name__ == "__main__":
         elif command == "3":
             file_opener.file_opener()
         elif command == "4":
-            pass
+            file_remover.file_remover()
         elif command == "5":
             break
     print("Exiting File App...")

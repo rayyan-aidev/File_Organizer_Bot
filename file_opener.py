@@ -4,12 +4,21 @@ def file_opener():
 
     def find_file(basename, start_dir=Path.home()):
         """Searches for a file anywhere on the C: drive."""
-        basename = basename.lower()  # normalize
         matches = []
+        skip_folders = {"AppData", "node_modules",
+                        ".git"}  # skip heavy folders
         print("Searching...")
-        for path in Path(start_dir).rglob("*"):  # search all files
-            if path.is_file() and path.stem.lower() == basename:
-                matches.append(path)
+        for path in Path(start_dir).rglob("*"):
+            try:
+                if any(part in skip_folders for part in path.parts):
+                    continue  # skip these folders
+
+                if basename.lower() == path.stem.lower() and path.is_file():  # search all files
+                    matches.append(path)
+            except PermissionError:
+                continue  # skip restricted files
+            except Exception as e:
+                print(f"Error handling {path}: {e}")
         return matches
 
     while True:
