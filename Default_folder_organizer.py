@@ -1,7 +1,9 @@
+from pathlib import Path
+import shutil
+import time
+
+
 def file_organizer():
-    from pathlib import Path
-    import shutil
-    import time
 
     def find_folder(folder_name, start_path=None):
         if start_path is None:
@@ -84,7 +86,7 @@ def file_organizer():
 
     print("-----------------Folder Organizer -----------------")
     while True:
-        command = input("1-Run organizer\n2-Exit")
+        command = input("1-Run organizer\n2-Exit").strip()
         if command == "1":
             folder = input(
                 "Enter folder name to organize(It should be exact same as written in memory): ").strip()

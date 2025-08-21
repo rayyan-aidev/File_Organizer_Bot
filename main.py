@@ -1,5 +1,6 @@
-import Default_folder_organizer
 import time
+import Default_folder_organizer
+import custom_file_organizer
 if __name__ == "__main__":
     while True:
         command = input(
@@ -7,7 +8,7 @@ if __name__ == "__main__":
         if command == "1":
             Default_folder_organizer.file_organizer()
         elif command == "2":
-            pass
+            custom_file_organizer.file_organizer()
         elif command == "3":
             pass
         elif command == "4":
